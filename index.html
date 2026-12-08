@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><title>GOLD TRADER AI</title>
+<style>
+:root{--bg:#0b1118;--p:#121c27;--p2:#172432;--line:#263747;--t:#edf4f8;--m:#9bb0c0;--g:#e8bd59;--green:#32c48d;--red:#f06b72;--blue:#69aef5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1118,#101b26);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{padding:17px;border-bottom:1px solid var(--line);background:#0d151e;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f3d37e,#9b6b18);display:grid;place-items:center;color:#161616;font-weight:900;font-size:20px}
+h1{font-size:19px;margin:0}.sub,.muted{color:var(--m);font-size:12px}.pill{border:1px solid #735d2c;color:var(--g);padding:7px 10px;border-radius:30px;font-size:12px}
+main{max-width:1100px;margin:auto;padding:15px;display:grid;gap:14px}.card{background:linear-gradient(160deg,var(--p),#101923);border:1px solid var(--line);border-radius:16px;padding:15px}
+h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;color:var(--m);display:block;margin:0 0 6px}input,select{width:100%;background:#0b141d;color:var(--t);border:1px solid var(--line);padding:11px;border-radius:10px;font-size:14px}
+button{border:0;border-radius:10px;background:linear-gradient(135deg,#f1d27b,#bd8b2f);color:#17130a;font-weight:800;padding:12px 16px;font-size:14px;cursor:pointer}
+button.secondary{background:#172432;color:var(--t);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.upload{border:1.5px dashed #65798b;border-radius:14px;padding:22px;text-align:center;background:#0b141d;cursor:pointer}
+.upload strong{color:var(--g)}#preview{width:100%;max-height:420px;object-fit:contain;border-radius:10px;margin-top:12px;display:none;background:#080d12}
+.notice{font-size:12px;color:var(--m);line-height:1.8}.result{border:1px solid var(--line);background:#0b141d;border-radius:12px;padding:13px;line-height:1.9}
+.big{font-size:24px;font-weight:850}.buy{color:var(--green)}.sell{color:var(--red)}.wait{color:var(--g)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:#121e29;padding:10px;border-radius:10px}.metric b{display:block;margin-top:5px}
+footer{text-align:center;color:var(--m);font-size:11px;padding:5px 15px 25px}
+@media(max-width:720px){.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}@media(max-width:420px){main{padding:10px}.card{padding:12px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">G</div><div><h1>GOLD TRADER AI</h1><div class="sub">محلل صور شارت الذهب XAUUSD</div></div></div><div class="pill">نسخة تجريبية · لا تنفذ صفقات</div></header>
+<main>
+<section class="card">
+<h2>1) ارفع صورة الشارت للتحليل</h2>
+<label class="upload" for="chartFile"><strong>اضغط لاختيار صورة الشارت</strong><br><span class="muted">PNG أو JPG · يفضّل ظهور السعر والفريم بوضوح</span><input id="chartFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none"></label>
+<img id="preview" alt="معاينة صورة الشارت">
+<div class="grid" style="margin-top:12px">
+<div><label>الفريم الزمني</label><select id="tf"><option>M1</option><option selected>M5</option><option>M15</option><option>H1</option><option>H4</option><option>D1</option></select></div>
+<div><label>نوع التحليل</label><select id="style"><option>سكالبينج</option><option>تداول يومي</option><option>سوينغ</option></select></div>
+<div><label>رأس المال ($)</label><input id="capital" type="number" min="1" value="50"></div>
+</div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:13px"><button id="analyze" disabled>حلّل صورة الشارت</button><button class="secondary" id="clear">مسح الصورة</button></div>
+<div class="notice" id="status" style="margin-top:10px">ارفع صورة أولاً. هذه الواجهة جاهزة لاستقبال الصورة؛ تشغيل التحليل الذكي التلقائي يتطلب ربط خادم آمن بنموذج رؤية AI.</div>
+</section>
+<section class="card">
+<h2>2) نتيجة التحليل</h2>
+<div class="result" id="result">
+<div class="big wait">بانتظار صورة الشارت</div>
+<p class="notice">لن نصنع أسعار دخول أو وقف خسارة من دون قراءة فعلية للصورة وبيانات السوق. عند ربط محرك الرؤية، ستظهر هنا الإشارة مع مبرراتها.</p>
+</div>
+</section>
+<section class="two">
+<div class="card"><h2>الشارت المباشر – XAUUSD</h2><div style="height:420px"><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"support_host":"https://www.tradingview.com"}</script></div></div></div>
+<div class="card"><h2>الأخبار الاقتصادية للدولار</h2><div style="height:420px"><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","currencyFilter":"USD"}</script></div></div></div>
+</section>
+<section class="card"><h2>شكل التقرير الذي سيصدره محرك التحليل</h2>
+<div class="metrics">
+<div class="metric"><span class="muted">الإشارة</span><b>BUY / SELL / WAIT</b></div>
+<div class="metric"><span class="muted">منطقة الدخول</span><b>Entry zone</b></div>
+<div class="metric"><span class="muted">وقف الخسارة</span><b>SL + سبب الإبطال</b></div>
+<div class="metric"><span class="muted">الأهداف</span><b>TP1 · TP2 · TP3</b></div>
+<div class="metric"><span class="muted">نسبة العائد للمخاطرة</span><b>Risk / Reward</b></div>
+<div class="metric"><span class="muted">الثقة وملاحظاتها</span><b>درجة تقييم غير مضمونة</b></div>
+</div>
+<p class="notice">سيتم التحقق من وضوح الرمز والفريم والسعر الظاهر، وطلب الانتظار عند نقص المعلومات أو غياب تأكيد كافٍ. الصورة وحدها قد لا تكشف السعر الحالي أو الأخبار أو مواصفات عقد وسيطك.</p></section>
+</main><footer>GOLD TRADER AI · لا توجد توصية مضمونة. تداول الذهب بالرافعة ينطوي على مخاطر مرتفعة.</footer>
+<script>
+const file=document.getElementById('chartFile'),preview=document.getElementById('preview'),analyze=document.getElementById('analyze'),status=document.getElementById('status'),result=document.getElementById('result');
+let currentUrl=null;
+file.addEventListener('change',()=>{
+ const f=file.files&&file.files[0]; if(!f)return;
+ if(!/^image\\/(png|jpeg|webp)$/.test(f.type)){status.textContent='نوع الملف غير مدعوم. اختر PNG أو JPG أو WEBP.';return;}
+ if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(f);preview.src=currentUrl;preview.style.display='block';analyze.disabled=false;
+ status.textContent='تم تحميل الصورة محلياً. زر التحليل سيصبح فعالاً بعد ربط خادم الذكاء الاصطناعي الآمن.';
+ result.innerHTML='<div class="big wait">الصورة جاهزة للتحليل</div><p class="notice">لم يتم إصدار إشارة بعد. نحتاج إلى ربط محرك رؤية AI بالخادم حتى يقرأ الصورة فعلياً.</p>';
+});
+document.getElementById('clear').addEventListener('click',()=>{file.value='';preview.removeAttribute('src');preview.style.display='none';analyze.disabled=true;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null;status.textContent='ارفع صورة أولاً.';result.innerHTML='<div class="big wait">بانتظار صورة الشارت</div>';});
+analyze.addEventListener('click',()=>{status.textContent='الصورة محفوظة في معاينة الصفحة فقط. لم يتم إرسالها إلى أي خدمة ولم يتم تحليلها آلياً؛ يلزم إعداد خادم AI ومفتاح API سري قبل تفعيل هذه الوظيفة.';result.innerHTML='<div class="big wait">التحليل الذكي غير مفعّل بعد</div><p class="notice">لن نخمن BUY أو SELL أو مستويات SL/TP. الخطوة التالية هي توصيل خادم آمن بخدمة تحليل صور، ثم اختبار النتائج على حساب تجريبي.</p>';});
+</script></body></html>
